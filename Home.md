@@ -5,4 +5,13 @@
 
 2.**FRA **  Fast Recovery Area stores control file copies, archive logs, flashback logs, and RMAN backup files, and Oracle manages them automatically.
 
-3. BIG SIZE TABLESPACE & SMALL SIZE TABLESPACE - WE CAN ADD MULTIPLE DATAFILES INTO SMALL TABLESPACE BUT WE CAN NOT ADD DATAFILES INTO BIG SIZE TABLESPACE.
+3. **BIG SIZE TABLESPACE & SMALL SIZE TABLESPACE** - WE CAN ADD MULTIPLE DATAFILES INTO SMALL TABLESPACE BUT WE CAN NOT ADD DATAFILES INTO BIG SIZE TABLESPACE.
+
+4. **SYNONYM** - In Oracle, a synonym is an alias name given to a database object like a table, view, or procedure. It is mainly used to simplify object access and hide the actual object name or schema.
+
+There are two types of synonyms:
+
+Private synonym – used by a specific user
+Public synonym – accessible to all users
+
+Synonyms do not provide security or permissions; they only act as an alternate name.
