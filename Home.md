@@ -15,3 +15,10 @@ Private synonym – used by a specific user
 Public synonym – accessible to all users
 
 Synonyms do not provide security or permissions; they only act as an alternate name.
+
+**_VIEW _**- A view is a virtual table in Oracle created using a SQL query. It does not store data physically; it shows data from base tables.
+
+             Types of views:
+
+             **Normal View** – Does not store data, always shows live data from tables.
+             **Materialized View** – Stores data physically and needs refresh for updated data.
