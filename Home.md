@@ -32,3 +32,6 @@ B-TREE INDEX:
 BITMAP INDEX:
                  Used for low cardinality columns (columns with few distinct values).
                  Best suited for columns like GENDER, DEPARTMENT, STATUS.
+
+_**SET TIME ON**: 
+                  IT IS USED TO SHOW TIME ON SCREEN
