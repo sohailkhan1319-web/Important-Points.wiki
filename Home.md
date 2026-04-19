@@ -22,3 +22,13 @@ Synonyms do not provide security or permissions; they only act as an alternate n
 
              **Normal View** – Does not store data, always shows live data from tables.
              **Materialized View** – Stores data physically and needs refresh for updated data.
+
+_**INDEX**_  AN INDEX IS A DATABASE OBJECT THAT IMPROVES THE SPEED OF DATA RETRIEVAL FROM A TABLE BY PROVIDING QUICK ACCESS TO ROWS, WITHOUT SCANNING THE  FULL TABLE
+
+B-TREE INDEX:
+                 Used for high cardinality columns (columns with many distinct or unique values).
+                 Commonly used for columns like EMPNO, ROLLNO, MOBILE NUMBER, AADHAR NUMBER, MAC ADDRESS.
+
+BITMAP INDEX:
+                 Used for low cardinality columns (columns with few distinct values).
+                 Best suited for columns like GENDER, DEPARTMENT, STATUS.
