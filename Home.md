@@ -35,3 +35,14 @@ BITMAP INDEX:
 
 _**SET TIME ON**: 
                   IT IS USED TO SHOW TIME ON SCREEN
+
+KEY DIFFERENCE (VERY IMPORTANT):
+
+                                TERM                TYPE              LEVEL                  PURPOSE
+                               
+                                SYS                 DB USER           HIGHEST DB             Core Database Control(SUPER USER OF ORACLE DATABASE)
+                              SYSTEM                DB USER           ADMIN                  Day-to-day admin(Administrative, but less powerful than SYS)
+                              ORACLE                OS USER           OS LEVEL               RUNS ORACLE SOFTWARE(This is a Linux operating system user)
+                               ROOT                 OS USER           HIGHEST OS             Full System Control(Superuser of the operating system (Linux))
+
+
