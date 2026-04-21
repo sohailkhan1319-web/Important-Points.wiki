@@ -46,3 +46,14 @@ KEY DIFFERENCE (VERY IMPORTANT):
                                ROOT                 OS USER           HIGHEST OS             Full System Control(Superuser of the operating system (Linux))
 
 
+***********************************************************HOW TO CREATE PFILE FROM SPFILE**********************************************************
+
+SQL> show parameter spfile;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+spfile				     string	 /u01/app/oracle/product/19.0.0
+						 /dbhome_1/dbs/spfileorcl.ora
+SQL> create pfile='/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initorcl.ora' from spfile;
+
+File created.
