@@ -103,3 +103,23 @@ USERS                ########## /u01/app/oracle/oradata/PROD/users01.dbf        
 TEXAS                ########## /u01/app/oracle/oradata/PROD/texas01.dbf                                     2048
 
 5 rows selected.
+
+************************************************************************FLASHBACK************************************************************************
+
+
+**_FLASHBACK _**- Flashback is a set of features that allows users to view and restore data to a previous point in time without using traditional backups.
+
+Flashback Types-----
+
+Transactional →                  Row history → Uses Timestamp
+Table →                          Table recovery → Recycle Bin (for drop)
+Database →                       Full DB recovery → Uses SCN, & Restore Point
+
+**RESTORE POINT-**   Restore Point is a named marker for a specific point in time (SCN) that you can use to quickly return the database to that exact state using Flashback Database.
+
+Normal Restore Point - Normal restore point is a reference point in time, but recovery depends on availability of flashback logs and undo data.
+
+Guaranteed Restore Point -            It does NOT rely on redo/undo absence.
+                                      It specifically ensures flashback logs are preserved.
+
+                                     Guaranteed restore point ensures flashback by retaining required flashback logs until the restore point is dropped.
