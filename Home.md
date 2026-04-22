@@ -57,3 +57,49 @@ spfile				     string	 /u01/app/oracle/product/19.0.0
 SQL> create pfile='/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initorcl.ora' from spfile;
 
 File created.
+
+                                                            HOW TO RESOLVE THIS ERROR (TABLESPACE'S HAVE LESS SPACE)
+
+SQL> conn poco/poco
+Connected.
+SQL> create table t1
+  2  (
+  3  name varchar2(20),
+  4  sal number(6));
+create table t1
+*
+ERROR at line 1:
+ORA-00604: error occurred at recursive SQL level 1
+ORA-01655: unable to extend cluster SYS.C_OBJ# by 128 in tablespace SYSTEM
+
+SQL> select TABLESPACE_NAME,FILE_ID,FILE_NAME,BYTES/1024/1024 as size_mb from dba_data_files;
+
+TABLESPACE_NAME         FILE_ID FILE_NAME                                                                 SIZE_MB
+-------------------- ---------- ---------------------------------------------------------------------- ----------
+SYSTEM               ########## /u01/app/oracle/oradata/PROD/system01.dbf                                     325
+SYSAUX               ########## /u01/app/oracle/oradata/PROD/sysaux01.dbf                                     325
+UNDOTBS1             ########## /u01/app/oracle/oradata/PROD/undotbs01.dbf                                    221
+USERS                ########## /u01/app/oracle/oradata/PROD/users01.dbf                                      500
+TEXAS                ########## /u01/app/oracle/oradata/PROD/texas01.dbf                                     2048
+
+5 rows selected.
+
+SQL> alter database datafile'/u01/app/oracle/oradata/PROD/system01.dbf' resize 2G;
+
+Database altered.
+
+SQL> alter database datafile'/u01/app/oracle/oradata/PROD/users01.dbf' resize 2G;
+
+Database altered.
+
+SQL> select TABLESPACE_NAME,FILE_ID,FILE_NAME,BYTES/1024/1024 as size_mb from dba_data_files;
+
+TABLESPACE_NAME         FILE_ID FILE_NAME                                                                 SIZE_MB
+-------------------- ---------- ---------------------------------------------------------------------- ----------
+SYSTEM               ########## /u01/app/oracle/oradata/PROD/system01.dbf                                    2048
+SYSAUX               ########## /u01/app/oracle/oradata/PROD/sysaux01.dbf                                     325
+UNDOTBS1             ########## /u01/app/oracle/oradata/PROD/undotbs01.dbf                                    221
+USERS                ########## /u01/app/oracle/oradata/PROD/users01.dbf                                     2048
+TEXAS                ########## /u01/app/oracle/oradata/PROD/texas01.dbf                                     2048
+
+5 rows selected.
