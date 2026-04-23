@@ -54,7 +54,9 @@ NAME				     TYPE	 VALUE
 ------------------------------------ ----------- ------------------------------
 spfile				     string	 /u01/app/oracle/product/19.0.0
 						 /dbhome_1/dbs/spfileorcl.ora
-SQL> create pfile='/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initorcl.ora' from spfile;
+SQL> create pfile='/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initorcl.ora' from spfile;   (TO ANY LOCATION)
+
+SQL> create pfile from spfile;        (TO DEFAULT LOCATION /DBS)
 
 File created.
 
@@ -123,3 +125,74 @@ Guaranteed Restore Point -            It does NOT rely on redo/undo absence.
                                       It specifically ensures flashback logs are preserved.
 
                                      Guaranteed restore point ensures flashback by retaining required flashback logs until the restore point is dropped.
+
+**********************************************************HOW TO START DATABASE THROUGH PFILE************************************************************
+
+SQL> startup pfile='/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initorcl.ora';
+ORACLE instance started.
+
+Total System Global Area 1862268160 bytes
+Fixed Size		    8897792 bytes
+Variable Size		 1140850688 bytes
+Database Buffers	  704643072 bytes
+Redo Buffers		    7876608 bytes
+Database mounted.
+Database opened.
+SQL> show parameter pfile;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+spfile				     string
+
+                                                         HOW TO CHANGE ARCHIVE LOG LOCATION
+
+SQL> show parameter reco;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+control_file_record_keep_time	     integer	 7
+db_recovery_file_dest		     string	 /u01/app/oracle/fast_recovery_
+						 area
+db_recovery_file_dest_size	     big integer 8256M
+db_unrecoverable_scn_tracking	     boolean	 TRUE
+recovery_parallelism		     integer	 0
+remote_recovery_file_dest	     string
+
+SQL> alter system set db_recovery_file_dest='/u02' scope=spfile;
+
+System altered.
+
+[root@localhost /]# chown -R oracle:oinstall /u02
+[root@localhost /]# chmod -R 775 /u02
+
+SQL> shu immediate
+ORA-01507: database not mounted
+
+
+ORACLE instance shut down.
+SQL> startup
+ORACLE instance started.
+
+Total System Global Area 1862268160 bytes
+Fixed Size		    8897792 bytes
+Variable Size		 1140850688 bytes
+Database Buffers	  704643072 bytes
+Redo Buffers		    7876608 bytes
+Database mounted.
+Database opened.
+
+[root@localhost /]# su oracle
+[oracle@localhost /]$ cd /u02
+[oracle@localhost u02]$ ll
+total 0
+drwxrwxr-x. 2 oracle oinstall 23 Mar 31 12:38 important_locations
+drwxr-x---. 3 oracle oinstall 24 Apr 23 11:52 ORCL
+[oracle@localhost u02]$ cd ORCL
+[oracle@localhost ORCL]$ ll
+total 0
+drwxr-x---. 3 oracle oinstall 24 Apr 23 11:52 archivelog
+[oracle@localhost ORCL]$ cd archivelog/
+[oracle@localhost archivelog]$ ll
+total 0
+drwxr-x---. 2 oracle oinstall 6 Apr 23 11:52 2026_04_23
+
