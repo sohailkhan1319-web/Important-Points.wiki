@@ -196,3 +196,6 @@ drwxr-x---. 3 oracle oinstall 24 Apr 23 11:52 archivelog
 total 0
 drwxr-x---. 2 oracle oinstall 6 Apr 23 11:52 2026_04_23
 
+                                                    HOW TO MOVE TABLE FROM TABLESPACE TO NEW TABLESPACE
+
+ALTER TABLE T1 MOVE TABLESPACE SOHAIL;
