@@ -199,3 +199,64 @@ drwxr-x---. 2 oracle oinstall 6 Apr 23 11:52 2026_04_23
                                                     HOW TO MOVE TABLE FROM TABLESPACE TO NEW TABLESPACE
 
 ALTER TABLE T1 MOVE TABLESPACE SOHAIL;
+
+1. HOW CAN I CHECK ONLY THE STATUS IN EXPDP PROMPT?
+ANS- Export> STATUS
+
+2. DIFFERENCE BETWEEN STOP_JOB AND STOP_JOB=IMMEDIATE IN EXPDP
+ANS- STOP_JOB (NORMAL STOP)
+     Asks the job to stop gracefully
+     Waits for current operations to complete
+     Safely checkpoints progress
+     Takes a little time to stop
+
+STOP_JOB=IMMEDIATE (FORCED STOP)
+    Stops the job immediately
+    Does NOT wait for current task to finish
+    Forces worker processes to terminate
+
+3.PROCESS NAMES THAT WORK DURING EXPDP/IMPDP BACKUP
+ANS- MASTER PROCESS
+     WORKER PROCESSES
+     CLIENT PROCESS
+     QUEUE / COORDINATION PROCESSES
+
+4. DIFFERENCE BETWEEN INCLUDE AND EXCLUDE IN EXPDP / IMPDP
+ANS- INCLUDE - specifies ONLY the objects you want to export/import
+               expdp system/password full=y include=TABLE
+
+EXCLUDE - EXCLUDE specifies objects you want to skip
+          expdp system/password full=y exclude=INDEX
+
+5. CONTENT=METADATA_ONLY IN EXPDP / IMPDP
+ANS- It exports ONLY the structure (DDL) of database objects.
+     expdp system/password full=y content=metadata_only
+
+6. PARALLEL OPTION IN EXPDP / IMPDP (DATA PUMP)   
+ANS- PARALLEL is used in Data Pump to run multiple worker processes at the same time to speed up export or import.
+     expdp system/password full=y parallel=4 dumpfile=exp%U.dmp logfile=exp.log
+     impdp system/password full=y parallel=4 dumpfile=exp%U.dmp logfile=imp.log
+
+If PARALLEL=4:
+
+4 worker processes (DM00, DM01, DM02, DM03)
+Work is divided among them
+Faster export/import
+
+7. PARFILE (PARAMETER FILE) IN EXPDP / IMPDP
+ANS- A PARFILE (parameter file) is a text file that stores Data Pump parameters so you don’t have to type a long command every time.
+     vi exp.par
+     Add parameters inside file
+FULL=Y
+DUMPFILE=exp%U.dmp
+LOGFILE=exp.log
+DIRECTORY=DATA_PUMP_DIR
+PARALLEL=4
+CONTENT=ALL
+
+expdp system/password parfile=exp.par
+
+8. KILL_JOB IN EXPDP / IMPDP
+ANS- KILL_JOB is a Data Pump command used to permanently terminate and remove a Data Pump job.
+     expdp poco/poco attach=SYS_EXPORT_FULL_01
+     Export> KILL_JOB
